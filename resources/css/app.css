@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+    input,
+    select {
+        @apply p-3;
+        /* Add padding (p-2 is equivalent to 0.5rem) */
+    }
+}
