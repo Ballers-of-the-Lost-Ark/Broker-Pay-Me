@@ -12,11 +12,15 @@
     @vite('resources/css/app.css')
 </head>
 <body class="bg-white px-6 pt-2 ">
-    <div id="app" class="h-screen flex items-center justify-center flex-col">
-        {{-- style="margin-top: 20%;" --}}
-        <h1 class="text-4xl font-bold mt-9 mb-8 text-center" >Broker Pay Me</h1>
-        <h2 class="text-2xl text-center">Broker didn't pay you? They legally have to, enter their MC number to get their bond info. </h2>
-        {{ $slot }}
+    <div id="app" x-data="{ open: false }">
+        @include('components.layouts.navbar')
+        <main class="h-screen flex items-center justify-center flex-col">
+            @yield('content')
+            {{$slot}}
+            
+        </main>
+
+        @include('components.layouts.footer')
     </div>
 
     @livewireScripts

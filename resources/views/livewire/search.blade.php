@@ -1,3 +1,8 @@
+<div>
+    {{-- style="margin-top: 20%;" --}}
+<h1 class="text-4xl font-bold mt-9 mb-8 text-center" >Broker Pay Me</h1>
+<h2 class="text-2xl text-center">Broker didn't pay you? They legally have to, enter their MC number to get their bond info. </h2>
+
 <div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-lg shadow-xl border border-gray-100 ">
     @if ($step === 1)
         <form wire:submit.prevent="nextStep" class="space-y-6">
@@ -7,8 +12,7 @@
                 @error('mcNumber') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
 
-            <x-button type="submit" :text="'Next'"/>
-
+            <x-button :text="'Next'"/>
         </form>
     @elseif ($step === 2)
         <form wire:submit.prevent="search" class="space-y-6">
@@ -56,4 +60,5 @@
 
         <x-button wire:click="resetSearch" :text="'New Search'"/>
     @endif
+</div>
 </div>
