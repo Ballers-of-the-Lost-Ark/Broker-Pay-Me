@@ -16,7 +16,9 @@
         @include('components.layouts.navbar')
         <main class="h-screen flex items-center justify-center flex-col">
             @yield('content')
-            {{$slot}}
+            @isset($slot)
+                {{$slot}}
+            @endisset
             
         </main>
 
