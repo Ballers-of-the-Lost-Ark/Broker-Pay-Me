@@ -11,10 +11,12 @@
     @livewireStyles
     @vite('resources/css/app.css')
 </head>
-<body class="bg-white px-6 pt-2 ">
-    <div id="app" x-data="{ open: false }">
-        @include('components.layouts.navbar')
-        <main class="h-screen flex items-center justify-center flex-col">
+<body  x-data="{ open: false }" class="min-h-screen flex flex-col">
+    @include('components.layouts.navbar')
+    
+    <div id="app" class="bg-white px-6 pt-2 flex-grow">
+        {{-- <main class="h-screen flex items-center justify-center flex-col"> --}}
+        <main class="min-h-[65vh]">
             @yield('content')
             @isset($slot)
                 {{$slot}}
@@ -22,8 +24,9 @@
             
         </main>
 
-        @include('components.layouts.footer')
     </div>
+
+    @include('components.layouts.footer')
 
     @livewireScripts
     @vite('resources/js/app.js')

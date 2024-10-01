@@ -11,12 +11,14 @@ class Search extends Component
     public $userEmail;
     public $userRole;
     public $brokerInfo;
+    public $agreeToTerms;
     public $error;
 
     protected $rules = [
         'mcNumber' => 'required|numeric',
         'userEmail' => 'required|email',
-        'userRole' => 'required|in:driver,company',
+        'userRole' => 'required|in:owner_op,back_office,company_driver,other',
+        'agreeToTerms' => 'accepted'
     ];
 
     public function updatedMcNumber()
@@ -62,7 +64,9 @@ class Search extends Component
     }
 
     public function resetSearch(){
-        $this->reset(['step', 'mcNumber', 'userEmail', 'userRole', 'brokerInfo', 'error']);
+        $this->step = 1;
+        $this->reset(); 
+        $this->resetValidation(); 
     }
 
     public function render()
