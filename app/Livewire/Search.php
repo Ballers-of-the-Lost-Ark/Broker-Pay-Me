@@ -3,6 +3,10 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use App\Models\User;
+use App\Models\Broker;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
 
 class Search extends Component
 {
@@ -21,11 +25,6 @@ class Search extends Component
         'agreeToTerms' => 'accepted'
     ];
 
-    public function updatedMcNumber()
-    {
-        $this->validateOnly('mcNumber');
-    }
-
     public function nextStep()
     {
         $this->validateOnly('mcNumber');
@@ -35,6 +34,11 @@ class Search extends Component
     public function search()
     {
         $this->validate();
+
+        $user = User::firstOrCreate(
+            ['email' => $this->userEmail],
+            ['email' => $this->userEmail, 'role' => $this->userRole]
+        );
 
         // Simulate API call to fetch broker information
         // In a real-world scenario, you would make an actual API call here

@@ -12,4 +12,8 @@ class Broker extends Model
     protected $fillable = [
         '*'
     ];
+
+    public function isInactive() : Boolean {
+        // todo
+    }
 }
