@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('brokers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('legal_name');
             $table->string('dba_name')->nullable();
             $table->integer('mc')->unique();
-            $table->integer('queried')->default(1);
 
             $table->string('business_address')->nullable();
             $table->string('business_tel_and_fax')->nullable();
@@ -26,8 +25,9 @@ return new class extends Migration
             $table->boolean('is_broker')->default(true);
             $table->boolean('is_common_carrier')->default(false);
             $table->boolean('is_contract_carrier')->default(false);
+            $table->boolean('pending_cancellation')->default(false);
 
-            $table->string('insurance_name')->nullable();
+            $table->string('bonding_company')->nullable();
             $table->string('policy_number')->nullable();
             $table->integer('coverage_amount')->nullable();
             $table->date('effective_date')->nullable();

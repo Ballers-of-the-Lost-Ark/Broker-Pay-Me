@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Models\Broker;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use App\Jobs\SearchBroker;
+use Carbon\Carbon;
 
 class Search extends Component
 {
@@ -40,8 +43,17 @@ class Search extends Component
             ['email' => $this->userEmail, 'role' => $this->userRole]
         );
 
-        // Simulate API call to fetch broker information
-        // In a real-world scenario, you would make an actual API call here
+        $broker = Broker::firstWhere('mc', $this->mcNumber);
+        if ($broker != null && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
+            dd('cached broker');
+            // todo
+            // return data after 30 seconds
+            return;
+        }
+
+        SearchBroker::dispatch($this->mcNumber, $user);
+
+
         $this->brokerInfo = $this->fetchBrokerInfo($this->mcNumber);
 
         if (!$this->brokerInfo) {

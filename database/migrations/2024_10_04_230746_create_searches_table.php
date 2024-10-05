@@ -11,19 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('search_logs', function (Blueprint $table) {
+        Schema::create('searches', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullOnDelete();
             $table->foreignId('broker_id')->nullOnDelete();
-            
             $table->timestamps();
         });
-
-        // Schema::table('search_logs', function (Blueprint $table) {
-        //     $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
-        //     $table->foreign('broker_id')->references('id')->on('brokers')->nullOnDelete();
-        // });
-
     }
 
     /**
@@ -31,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('search_logs');
+        Schema::dropIfExists('searches');
     }
 };
