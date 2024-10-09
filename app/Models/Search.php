@@ -28,4 +28,5 @@ class Search extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['user_id', 'broker_id'];
 }

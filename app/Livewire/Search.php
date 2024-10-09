@@ -45,6 +45,7 @@ class Search extends Component
 
         $broker = Broker::firstWhere('mc', $this->mcNumber);
         if ($broker != null && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
+            // broker cached
             dd('cached broker');
             // todo
             // return data after 30 seconds
@@ -52,7 +53,6 @@ class Search extends Component
         }
 
         SearchBroker::dispatch($this->mcNumber, $user);
-
 
         $this->brokerInfo = $this->fetchBrokerInfo($this->mcNumber);
 

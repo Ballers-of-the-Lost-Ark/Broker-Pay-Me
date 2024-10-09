@@ -67,19 +67,19 @@ class Broker extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
-    
-    public function isInactive() : Bool {
-        // todo
-        return false; 
-    }
+    protected $guarded = ['id'];
 
+    public function getRouteKeyName()
+    {
+        return 'slug';  // Use 'slug' for route model binding
+    }
+    
     /**
      * Get all of the searches for the Broker
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function searches(): HasMany
+    public function searches()
     {
         return $this->hasMany(Search::class);
     }

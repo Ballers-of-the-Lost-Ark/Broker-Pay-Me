@@ -6,11 +6,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Http;
 use Throwable;
-use App\Models\User;
+use App\Models\Search;
 use App\Models\Broker;
+use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotifyUser;
 class SearchBroker implements ShouldQueue
 {
     use Queueable;
@@ -18,7 +20,8 @@ class SearchBroker implements ShouldQueue
     // todo
     // change for prod to 3
     public $tries = 1;
-    public $timeout = 320;
+    public $timeout = 330;
+    public $retryAfter = 60;
 
     /**
      * Create a new job instance.
@@ -53,16 +56,28 @@ class SearchBroker implements ShouldQueue
 
         $data = array_merge(...$response->json());
         $data['mc'] = $this->mc;
+        if (isset($data['effective_date'])) {
+            $data['effective_date'] = Carbon::createFromFormat('m/d/Y', $data['effective_date'])->format('Y-m-d');
+        }
 
-        $formattedData = array_map(function($d){
-            if ($d['effective_date']) {
-                return Carbon::createFromFormat('m/d/Y', $value)->format('Y-m-d');
-            }
-        }, $data);
-
+        Log::info('mc: ' . $this->mc);
         Log::info($data);
-        Broker::create($data);
-        // create search
+
+        $broker = Broker::create($data);
+        Log::info($broker);
+
+        Search::create([
+            'broker_id' => $broker->id,
+            'user_id' => $this->user->id,
+        ]);
+
+        // if (!$broker->active) {
+        //     Mail::to($this->user->email)->send(new NotifyUser($broker));
+        //     return;
+        // }
+
+
+        Mail::to($this->user->email)->send(new NotifyUser($broker));
     }
 
     /**

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('legal_name');
             $table->string('dba_name')->nullable();
             $table->integer('mc')->unique();
+            $table->boolean('active')->default(true);
 
             $table->string('business_address')->nullable();
             $table->string('business_tel_and_fax')->nullable();
