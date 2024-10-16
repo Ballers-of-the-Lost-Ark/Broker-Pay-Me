@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotifyUser;
+
 class SearchBroker implements ShouldQueue
 {
     use Queueable;
@@ -60,6 +61,10 @@ class SearchBroker implements ShouldQueue
             $data['effective_date'] = Carbon::createFromFormat('m/d/Y', $data['effective_date'])->format('Y-m-d');
         }
 
+        if (isset($data['cancellation_date'])) {
+            $data['cancellation_date'] = Carbon::createFromFormat('m/d/Y', $data['cancellation_date'])->format('Y-m-d');
+        }
+
         Log::info('mc: ' . $this->mc);
         Log::info($data);
 
@@ -71,12 +76,6 @@ class SearchBroker implements ShouldQueue
             'user_id' => $this->user->id,
         ]);
 
-        // if (!$broker->active) {
-        //     Mail::to($this->user->email)->send(new NotifyUser($broker));
-        //     return;
-        // }
-
-
         Mail::to($this->user->email)->send(new NotifyUser($broker));
     }
 
@@ -85,6 +84,7 @@ class SearchBroker implements ShouldQueue
      */
     public function failed(?Throwable $exception): void
     {
+        // todo
         // Send user notification of failure, etc...
     }
 }

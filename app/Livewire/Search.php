@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use App\Jobs\SearchBroker;
 use Carbon\Carbon;
+use App\Mail\NotifyUser;
+use Illuminate\Support\Facades\Mail;
 
 class Search extends Component
 {
@@ -44,8 +46,29 @@ class Search extends Component
         );
 
         $broker = Broker::firstWhere('mc', $this->mcNumber);
+        
+        if (!$broker->active) {
+            // todo
+            // add frontend to this
+            // todo
+            // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
+            $this->error = 'Broker is inactive.';
+            return;
+        }
+
+        if (!$broker->isBroker()) {
+            // todo
+            // add frontend to this
+            $this->error = 'This is not a broker.';
+            return;
+        }
+
+        // todo
+        // check if broker is inactive and return instantly or maybe send email
         if ($broker != null && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
             // broker cached
+            Mail::to($user->email)->send(new NotifyUser($broker));
+
             dd('cached broker');
             // todo
             // return data after 30 seconds
@@ -53,6 +76,8 @@ class Search extends Component
         }
 
         SearchBroker::dispatch($this->mcNumber, $user);
+
+
 
         $this->brokerInfo = $this->fetchBrokerInfo($this->mcNumber);
 

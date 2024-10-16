@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Search;
+use Illuminate\Support\Str;
 
 /**
  * 
@@ -69,9 +70,44 @@ class Broker extends Model
 
     protected $guarded = ['id'];
 
+    const BROKER = 'broker';
+    const CARRIER = 'carrier';
+    const CARRIER_BROKER = 'carrier/broker';
+    const FREIGHT_FORWARDER = 'freight forwarder';
+    const OTHER = 'other';
+
+    protected $casts = [
+        // for enum
+        'type' => 'string',
+    ];
+
     public function getRouteKeyName()
     {
         return 'slug';  // Use 'slug' for route model binding
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($broker) {
+            $slug = isset($broker->dba_name) ? $broker->dba_name . ' or ' . $broker->legal_name : $broker->legal_name;
+            $broker->slug = Str::slug($slug);
+
+            if (!in_array($broker->type, [self::BROKER, self::CARRIER, self::CARRIER_BROKER, self::FREIGHT_FORWARDER])) {
+                $broker->type = self::OTHER;
+            }
+        });
+    }
+
+    /**
+     * Check if the broker is a broker or carrier broker
+     *
+     * @return bool
+     */
+    public function isBroker()
+    {
+        return in_array($this->type, [self::BROKER, self::CARRIER_BROKER]);
     }
     
     /**

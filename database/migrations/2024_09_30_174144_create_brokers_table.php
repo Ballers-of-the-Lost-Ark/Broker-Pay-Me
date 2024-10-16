@@ -17,15 +17,15 @@ return new class extends Migration
             $table->string('dba_name')->nullable();
             $table->integer('mc')->unique();
             $table->boolean('active')->default(true);
+            $table->enum('type', ['broker', 'carrier', 'carrier/broker', 'freight forwarder', 'other'])->default('broker');
+            $table->string('slug')->unique();
 
             $table->string('business_address')->nullable();
             $table->string('business_tel_and_fax')->nullable();
             $table->string('mail_address')->nullable();
             $table->string('mail_tel_and_fax')->nullable();
             $table->boolean('undeliverable_mail')->default(false);
-            $table->boolean('is_broker')->default(true);
-            $table->boolean('is_common_carrier')->default(false);
-            $table->boolean('is_contract_carrier')->default(false);
+            $table->boolean('broker_authority_status_is_active')->default(true);
             $table->boolean('pending_cancellation')->default(false);
 
             $table->string('bonding_company')->nullable();

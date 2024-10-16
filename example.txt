@@ -1,5 +1,9 @@
-1012540- good
-860601- not active
-1471391- pending cancelation
+322572 or 1467073- good
+860601 or 3746 (carrier only)- not active
+1012540 or 1471391- pending cancelation
 2972371- dot# of ff
 138328- carrier and broker
+
+todo
+list where this can be optimized
+https://catalog.data.gov/dataset/?publisher=Federal+Motor+Carrier+Safety+Administration&organization=dot-gov&page=2

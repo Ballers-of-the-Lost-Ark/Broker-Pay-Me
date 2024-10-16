@@ -9,12 +9,11 @@ DBA Name: {{ $broker->dba_name }}
 @endisset
 MC Number: {{ $broker->mc }}
 @isset($broker->bonding_company)
-Bonding Company: {{ $broker->bonding_company }}
+Bond Company: {{ $broker->bonding_company }}
 @endisset
 
 Click Here For More Info 
 {{route('broker.show', $broker->slug)}}
 
 
-Thanks for using our service!
 The {{ env('APP_NAME') }} team
