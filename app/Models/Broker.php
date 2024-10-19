@@ -79,6 +79,8 @@ class Broker extends Model
     protected $casts = [
         // for enum
         'type' => 'string',
+        'effective_date' => 'date',
+        'cancellation_date' => 'date',
     ];
 
     public function getRouteKeyName()

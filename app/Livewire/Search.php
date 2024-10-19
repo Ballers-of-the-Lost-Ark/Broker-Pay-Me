@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\User;
 use App\Models\Broker;
+use App\Models\Search as SearchModel;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -33,6 +34,30 @@ class Search extends Component
     public function nextStep()
     {
         $this->validateOnly('mcNumber');
+        $broker = Broker::firstWhere('mc', $this->mcNumber);
+
+        // broker does not exist
+        if (!isset($broker)) {
+            $this->step = 2;
+            return;
+        }
+
+        // not a broker
+        if (!$broker->isBroker()) {
+            $this->error = "MC: {$this->mcNumber} is not a broker.";
+            return;
+        }
+        
+        // broker is not active
+        if (!$broker->active) {
+            // todo
+            // add frontend to this. need to show most recent bonding info
+            // todo
+            // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
+            $this->error = "Broker is out of business.";
+            return;
+        }
+
         $this->step = 2;
     }
 
@@ -47,61 +72,20 @@ class Search extends Component
 
         $broker = Broker::firstWhere('mc', $this->mcNumber);
         
-        if (!$broker->active) {
-            // todo
-            // add frontend to this
-            // todo
-            // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
-            $this->error = 'Broker is inactive.';
-            return;
-        }
+        // broker cached
+        if (isset($broker) && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
+            SearchModel::create([
+                'broker_id' => $broker->id,
+                'user_id' => $user->id,
+            ]);
 
-        if (!$broker->isBroker()) {
-            // todo
-            // add frontend to this
-            $this->error = 'This is not a broker.';
-            return;
-        }
-
-        // todo
-        // check if broker is inactive and return instantly or maybe send email
-        if ($broker != null && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
-            // broker cached
             Mail::to($user->email)->send(new NotifyUser($broker));
-
-            dd('cached broker');
-            // todo
-            // return data after 30 seconds
+            $this->step = 3;
             return;
         }
-
+        
         SearchBroker::dispatch($this->mcNumber, $user);
-
-
-
-        $this->brokerInfo = $this->fetchBrokerInfo($this->mcNumber);
-
-        if (!$this->brokerInfo) {
-            $this->error = 'No broker information found for the given MC number.';
-        }
-
         $this->step = 3;
-    }
-
-    private function fetchBrokerInfo($mcNumber)
-    {
-        // Simulated data - replace with actual API call
-        $brokers = [
-            '12345' => [
-                'name' => 'ABC Freight Brokers',
-                'bondingCompany' => 'XYZ Bonding Co.',
-                'phone' => '(555) 123-4567',
-                'address' => '123 Main St, Anytown, USA 12345',
-                'email' => 'info@abcfreight.com',
-            ],
-        ];
-
-        return $brokers[$mcNumber] ?? null;
     }
 
     public function resetSearch(){

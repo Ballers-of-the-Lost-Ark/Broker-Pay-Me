@@ -26,7 +26,7 @@
     </div>
 
     <div class="sm:hidden" id="mobile-menu" x-show="open" x-cloak>
-        <div class="px-2 pt-2 pb-3 space-y-1">
+        <div class="px-2 pt-2 pb-3 space-y-1 text-center">
             <a href="{{ route('index') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">Home</a>
             <a href="{{ route('how-to') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">How To</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">About</a>

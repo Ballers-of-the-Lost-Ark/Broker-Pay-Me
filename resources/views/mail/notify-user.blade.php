@@ -1,5 +1,5 @@
 <div style="font-family: Arial, sans-serif; font-size: 18px; color: #333; padding: 16px; text-align: center">
-    <h1 style="text-align: center; margin-bottom:10px;">Your Broker Search is Done!</h1>
+    <h1 style="text-align: center; margin-bottom:10px;">Your Search is Done!</h1>
 
     <h3 style="font-size: 22px;">Here are the details:</h3>
     <ul style="list-style-type: none; padding: 0;">

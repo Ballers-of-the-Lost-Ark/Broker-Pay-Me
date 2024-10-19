@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotifyUser;
+use App\Mail\SearchFailed;
 
 class SearchBroker implements ShouldQueue
 {
@@ -52,7 +53,7 @@ class SearchBroker implements ShouldQueue
         if (!$response->successful()) {
             Log::info($response->status());
             Log::info($response->json());
-            $this->fail(new \Exception("Error code " . $response->status() . " Respond: " . $response->json()));
+            $this->fail(new \Exception("Error code " . implode($response->status()) . " Respond: " . $response->json()));
         }
 
         $data = array_merge(...$response->json());
@@ -63,6 +64,10 @@ class SearchBroker implements ShouldQueue
 
         if (isset($data['cancellation_date'])) {
             $data['cancellation_date'] = Carbon::createFromFormat('m/d/Y', $data['cancellation_date'])->format('Y-m-d');
+        }
+
+        if ($data['active'] != $data['broker_authority_status_is_active']) {
+            Log::debug("Active mismatch: " . $data['active'] . " vs " . $data['broker_authority_status_is_active'] . " for MC: " . $this->mc);
         }
 
         Log::info('mc: ' . $this->mc);
@@ -84,7 +89,6 @@ class SearchBroker implements ShouldQueue
      */
     public function failed(?Throwable $exception): void
     {
-        // todo
-        // Send user notification of failure, etc...
+        Mail::to($this->user->email)->send(new SearchFailed($this->mc));
     }
 }
