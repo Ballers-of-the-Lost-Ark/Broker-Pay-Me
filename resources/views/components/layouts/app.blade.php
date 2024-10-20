@@ -14,7 +14,7 @@
 <body  x-data="{ open: false }" class="min-h-screen flex flex-col">
     @include('components.layouts.navbar')
     
-    <div id="app" class="bg-white px-6 pt-2 flex-grow">
+    <div id="app" class="bg-white px-6 pt-2 flex-grow overflow-x-hidden">
         {{-- <main class="h-screen flex items-center justify-center flex-col"> --}}
         <main class="min-h-[65vh]">
             @yield('content')

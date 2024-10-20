@@ -8,16 +8,16 @@
             </div>
             <div class="hidden sm:ml-6 sm:flex sm:items-center">
                 <a href="{{ route('index') }}" class="px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">Home</a>
-                <a href="{{ route('how-to') }}" class="px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">How To</a>
+                <a href="{{ route('faq') }}" class="px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">How It Works</a>
                 <a href="{{ route('about') }}" class="px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">About</a>
             </div>
             <div class="-mr-2 flex items-center sm:hidden">
                 <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-primary hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false" x-on:click="open = !open">
                     <span class="sr-only">Open main menu</span>
-                    <svg class="block h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <svg x-show="!open" class="block h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
-                    <svg class="hidden h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <svg x-show="open" class="block h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -28,7 +28,7 @@
     <div class="sm:hidden" id="mobile-menu" x-show="open" x-cloak>
         <div class="px-2 pt-2 pb-3 space-y-1 text-center">
             <a href="{{ route('index') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">Home</a>
-            <a href="{{ route('how-to') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">How To</a>
+            <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">How It Works</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-md text-lg font-medium hover:text-gray-800 hover:bg-gray-100">About</a>
         </div>
     </div>

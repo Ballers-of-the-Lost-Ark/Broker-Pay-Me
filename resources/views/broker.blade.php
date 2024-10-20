@@ -1,14 +1,14 @@
-<!-- resources/views/brokers/show.blade.php -->
 @extends('components.layouts.app')
 
 @section('content')
-<div class="max-w-4xl mx-auto p-2">
+<div class="max-w-2xl mx-auto">
     @isset($broker->cancellation_date)
         @if($broker->cancellation_date->addDays(30)->isFuture())
             <div id="cancellationTimer" class="text-center top-4 right-4 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50 mb-10">
-                <p class="text-lg font-bold mb-2">You have</p>
-                <div id="countdown" class="text-2xl font-mono"></div>
-                <p class="text-lg font-bold mt-2 mb-2">to file a claim and get paid</p>
+                <p class="text-lg mb-2">You have</p>
+                <div id="countdown" class="text-2xl font-bold"></div>
+                <p class="text-lg mt-2 mb-2">to file a claim and get paid</p>
+                <a href="{{ route('faq') }}#is-it-too-late" class="underline text">Why am I seeing this?</a>
             </div>
         @else
             <div class="text-center top-4 right-4 bg-primary-500 text-white p-4 rounded-lg shadow-lg z-50 mb-10">
@@ -17,32 +17,39 @@
         @endif
     @endisset
 
-    <div class="bg-white rounded-lg shadow-md p-6">
-        <h1 class="text-3xl text-center font-bold mb-8">
-            {{ $broker->legal_name }}
-            @if(isset($broker->dba_name))
-                <br>
-                <strong>DBA:</strong> {{ $broker->dba_name }}
-            @endif
-        </h1>
-        
+    <div class="bg-white rounded-lg shadow-md p-4">
         <div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
-            <h2 class="text-xl font-semibold mb-2">Get Paid By Filing Against Their Bond</h2>
-            <ol class="list-decimal list-inside space-y-2">
-                <li>Get your ratecon, BOL/POD, and invoice.</li>
+            <h2 class="font-bold mb-2 text-2xl">Steps For Getting Paid</h2>
+            <ol class="list-decimal text-lg list-inside space-y-2">
+                <li>Get your ratecon, BOL, and invoice.</li>
                 <li>Contact the bonding company using the phone/fax below. You will need the policy number.</li>
-                <li>Follow the bonding company's instructions. This usually means emailing with the ratecon, BOL/POD, and invoice.</li>
+                <li>Follow the bonding company's instructions. This usually means emailing them with the ratecon, BOL, and invoice.</li>
             </ol>
         </div>
 
+        <h1 class="text-3xl text-center uppercase font-bold mb-6">
+            {{ $broker->legal_name }}
+        </h1>
+
+        @if(isset($broker->dba_name))
+            <h2 class="text-center text-2xl font-bold capitalize mb-8">
+                Doing Business As: <br> james jones inc
+            </h2>
+        @endif
+
         <div class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4">Bond Information</h2>
-            <p class="text-lg"><strong>Attention:</strong> {{ $broker->attention }}</p>
-            <p class="text-lg"><strong>Bonding Company:</strong> {{ $broker->bonding_company }}</p>
-            <p class="text-lg"><strong>Policy Number:</strong> {{ $broker->policy_number }}</p>
-            <p class="text-lg"><strong>Phone:</strong> {{ $broker->phone }}</p>
-            <p class="text-lg"><strong>Fax:</strong> {{ $broker->fax }}</p>
-            <p class="text-lg"><strong>Address:</strong> {{ $broker->insurance_address }}</p>
+            <h2 class="text-2xl font-bold mb-4">Bond Information</h2>
+            @if(isset($broker->attention))
+                <p class="text-lg mb-3 capitalize"><span class="font-semibold">Attention:</span> {{ $broker->attention }}</p>
+            @endif
+            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Bonding Company:</span> {{ $broker->bonding_company ?? 'NA' }}</p>
+            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Policy Number:</span> {{ $broker->policy_number ?? 'NA' }}</p>
+            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Phone:</span> {{ $broker->phone ?? 'NA' }}</p>
+            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Fax:</span> {{ $broker->fax ?? 'NA' }}</p>
+            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Address:</span> {{ $broker->insurance_address ?? 'NA' }}</p>
+            @isset($broker->cancellation_date)
+                <p class="text-lg mb-3 capitalize"><span class="font-semibold">Cancellation Date:</span> {{ $broker->cancellation_date->format('m/d/Y') ?? 'NA' }}</p>
+            @endisset
         </div>
 
         <div x-data="{ open: false }" class="mb-8">
@@ -52,22 +59,17 @@
                     <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
                 </svg>
             </button>
-            <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform scale-y-90" x-transition:enter-end="opacity-100 transform scale-y-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 transform scale-y-100" x-transition:leave-end="opacity-0 transform scale-y-90" class="mt-4 p-4 bg-gray-50 rounded">
-                <p><strong>DBA Name:</strong> {{ $broker->dba_name ?? 'N/A' }}</p>
-                <p><strong>MC Number:</strong> {{ $broker->mc }}</p>
-                <p><strong>Type:</strong> {{ ucfirst($broker->type) }}</p>
-                <p><strong>Business Address:</strong> {{ $broker->business_address ?? 'N/A' }}</p>
-                <p><strong>Business Tel & Fax:</strong> {{ $broker->business_tel_and_fax ?? 'N/A' }}</p>
-                <p><strong>Mailing Address:</strong> {{ $broker->mail_address ?? 'N/A' }}</p>
-                <p><strong>Mailing Tel & Fax:</strong> {{ $broker->mail_tel_and_fax ?? 'N/A' }}</p>
-                <p><strong>Undeliverable Mail:</strong> {{ $broker->undeliverable_mail ? 'Yes' : 'No' }}</p>
-                <p><strong>Broker Authority Status:</strong> {{ $broker->broker_authority_status_is_active ? 'Active' : 'Inactive' }}</p>
-                <p><strong>Pending Cancellation:</strong> {{ $broker->pending_cancellation ? 'Yes' : 'No' }}</p>
-                <p><strong>Policy Number:</strong> {{ $broker->policy_number ?? 'N/A' }}</p>
-                <p><strong>Coverage Amount:</strong> ${{ number_format($broker->coverage_amount ?? 0) }}</p>
-                <p><strong>Effective Date:</strong> {{ $broker->effective_date ? $broker->effective_date->format('m/d/Y') : 'N/A' }}</p>
-                <p><strong>Cancellation Date:</strong> {{ $broker->cancellation_date ? $broker->cancellation_date->format('m/d/Y') : 'N/A' }}</p>
-                <p><strong>Insurance Address:</strong> {{ $broker->insurance_address ?? 'N/A' }}</p>
+            <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform scale-y-90" x-transition:enter-end="opacity-100 transform scale-y-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 transform scale-y-100" x-transition:leave-end="opacity-0 transform scale-y-90" class="mt-4 p-4rounded">
+                @isset($broker->dba_name)
+                    <p class="text-lg mb-3 capitalize"><strong>DBA Name:</strong> {{ $broker->dba_name ?? 'N/A' }}</p>
+                @endisset
+                <p class="text-lg mb-3 capitalize"><strong>MC Number:</strong> {{ $broker->mc }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Type:</strong> {{ ucfirst($broker->type) }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Business Address:</strong> {{ $broker->business_address ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Business Tel & Fax:</strong> {{ $broker->business_tel_and_fax ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Mailing Address:</strong> {{ $broker->mail_address ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Mailing Tel & Fax:</strong> {{ $broker->mail_tel_and_fax ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 capitalize"><strong>Undeliverable Mail:</strong> {{ $broker->undeliverable_mail ? 'Yes' : 'No' }}</p>
             </div>
         </div>
     </div>

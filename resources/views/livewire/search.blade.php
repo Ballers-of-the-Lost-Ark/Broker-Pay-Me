@@ -1,9 +1,6 @@
-<div>
-    {{-- style="margin-top: 20%;" --}}
-    <h1 class="text-4xl font-bold mb-8 text-center">Broker Pay Me</h1>
-    <h2 class="text-2xl text-center">Broker didn't pay you? They legally have to, enter their MC number to get their bond
-        info. </h2>
-
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8 text-center">Not Paid For a Load?</h1>
+    <h2 class="text-2xl text-center">You can get what you're owed by filing a claim. Each broker must legally have a $75,000 insurance policy - find the info you need fast, just enter their MC number below.</h2>
     <div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-lg shadow-2xl  ">
         @if ($error)
             <div class="mt-6 p-4 mb-6 bg-red-100 text-red-700 rounded-md text-lg">
@@ -91,4 +88,6 @@
             <x-button wire:click="resetSearch" :text="'New Search'" />
         @endif
     </div>
+
+    <a href="{{route('faq')}}" class="text-center block underline text-2xl mt-16">How This Works</a>
 </div>
