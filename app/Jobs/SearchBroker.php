@@ -14,7 +14,6 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotifyUser;
 use App\Mail\SearchFailed;
-
 class SearchBroker implements ShouldQueue
 {
     use Queueable;
@@ -23,7 +22,7 @@ class SearchBroker implements ShouldQueue
     // change for prod to 3
     public $tries = 1;
     public $timeout = 330;
-    public $retryAfter = 60;
+    public $backoff = 60;
 
     /**
      * Create a new job instance.
@@ -53,10 +52,15 @@ class SearchBroker implements ShouldQueue
         if (!$response->successful()) {
             Log::info($response->status());
             Log::info($response->json());
-            $this->fail(new \Exception("Error code " . implode($response->status()) . " Respond: " . $response->json()));
+            throw new \Exception('Server Error.');
         }
 
         $data = array_merge(...$response->json());
+
+        if(isset($data['error']) && $data['error']){
+            throw new \Exception($data['message'] );
+        }
+
         $data['mc'] = $this->mc;
         if (isset($data['effective_date'])) {
             $data['effective_date'] = Carbon::createFromFormat('m/d/Y', $data['effective_date'])->format('Y-m-d');
@@ -70,11 +74,14 @@ class SearchBroker implements ShouldQueue
             Log::debug("Active mismatch: " . $data['active'] . " vs " . $data['broker_authority_status_is_active'] . " for MC: " . $this->mc);
         }
 
-        Log::info('mc: ' . $this->mc);
-        Log::info($data);
+        if (env('APP_ENV') == 'local') {
+            Log::info($data);
+        }
 
         $broker = Broker::create($data);
-        Log::info($broker);
+        if (env('APP_ENV') == 'local') {
+            Log::info($broker);
+        }
 
         Search::create([
             'broker_id' => $broker->id,
@@ -89,6 +96,6 @@ class SearchBroker implements ShouldQueue
      */
     public function failed(?Throwable $exception): void
     {
-        Mail::to($this->user->email)->send(new SearchFailed($this->mc));
+        Mail::to($this->user->email)->send(new SearchFailed($this->mc, $exception->getMessage()));
     }
 }

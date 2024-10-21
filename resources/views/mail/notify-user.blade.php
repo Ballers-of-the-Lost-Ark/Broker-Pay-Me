@@ -15,7 +15,7 @@
 
     <div style="text-align: center; margin-top:28px; margin-bottom:28px;">
         <a href="{{route('broker.show', $broker->slug)}}"
-            style="display: inline-block; background-color: #333; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-size: 20px;">Click
+            style="display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-size: 20px;">Click
             Here For More Info</a>
     </div>
 

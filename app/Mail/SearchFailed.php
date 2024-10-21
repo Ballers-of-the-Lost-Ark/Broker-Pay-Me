@@ -17,7 +17,7 @@ class SearchFailed extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public string $mc)
+    public function __construct(public string $mc, public string $error)
     {
         //
     }
@@ -40,6 +40,7 @@ class SearchFailed extends Mailable
         return new Content(
             view: 'mail.search-failed',
             text: 'mail.search-failed-text',
+            with: ['error' => $this->error],
         );
     }
 
