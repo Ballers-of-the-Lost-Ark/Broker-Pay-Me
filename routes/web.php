@@ -7,7 +7,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\BrokerController;
 
 Route::get('/', Search::class)->name('index');
-Route::view('/faq', 'faq')->name('faq');
+Route::view('/how-it-works', 'faq')->name('faq');
 Route::view('/about', 'about')->name('about');
 Route::view('/tos', 'tos')->name('tos');
 Route::view('/privacy', 'privacy')->name('privacy');
