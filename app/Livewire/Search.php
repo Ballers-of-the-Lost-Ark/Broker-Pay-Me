@@ -23,6 +23,7 @@ class Search extends Component
     public $brokerInfo;
     public $agreeToTerms;
     public $error;
+    public $errorLink;
 
     protected $rules = [
         'mcNumber' => 'required|numeric',
@@ -54,10 +55,13 @@ class Search extends Component
             // add frontend to this. need to show most recent bonding info
             // todo
             // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
-            $this->error = "Broker is out of business.";
+            $this->error = "The broker is out of business. Click to see the most recent info.";
+            $this->errorLink = route('broker.show', $broker->slug);
             return;
         }
 
+        $this->error = null;
+        $this->errorLink = null;
         $this->step = 2;
     }
 
@@ -83,7 +87,7 @@ class Search extends Component
             $this->step = 3;
             return;
         }
-        
+
         SearchBroker::dispatch($this->mcNumber, $user);
         $this->step = 3;
     }

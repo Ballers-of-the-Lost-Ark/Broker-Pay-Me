@@ -12,7 +12,7 @@
             </div>
         @else
             <div class="text-center top-4 right-4 bg-primary-500 text-white p-4 rounded-lg shadow-lg z-50 mb-10">
-                <p class="text-lg font-bold mb-2">The bond has already been canceled. You can still get paid by the shipper. <a href="" target="_blank" class=" underline">Click here to learn more</a></p>
+                <p class="text-lg font-bold mb-2">{{!$broker->active ? 'This broker is out of business. ' : ''}} The bond has already been canceled. You can still get paid by the shipper. <a href="" target="_blank" class=" underline">Click here to learn more</a></p>
                 <a href="{{ route('faq') }}#broker-out-of-business" class="underline text">Why am I seeing this?</a>
             </div>
         @endif

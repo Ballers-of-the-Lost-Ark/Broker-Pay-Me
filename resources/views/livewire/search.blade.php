@@ -5,6 +5,9 @@
         @if ($error)
             <div class="mt-6 p-4 mb-6 bg-red-100 text-red-700 rounded-md text-lg">
                 {{ $error }}
+                @isset($errorLink)
+                    <a href="{{ $errorLink }}" class="text-blue-500 hover:underline">{{$errorLink}}</a>
+                @endisset
             </div>
         @endif
 
@@ -70,7 +73,12 @@
                     @enderror
                 </div>
 
-                <x-button type="submit" :text="'Continue'" />
+                <div x-data="{ loading: false, text: 'Continue' }">
+                    <x-button type="submit" x-bind:disabled="loading" x-bind:class="loading ? '!bg-gray-500 !hover:bg-gray-500' : '' " @submit="loading = true; text = '';">
+                        <span x-show="loading" class="loader"></span>
+                        <span x-show="!loading" x-text="text"></span>
+                    </x-button>
+                </div>
                 <x-negative-button wire:click.prevent="resetSearch" :text="'Go Back'" />
 
             </form>

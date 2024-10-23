@@ -28,7 +28,7 @@ class NotifyUser extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Broker Search is Ready!',
+            subject: 'Your Broker Search is Done!',
         );
     }
 

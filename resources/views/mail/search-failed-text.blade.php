@@ -2,7 +2,7 @@ There was a problem with your search for MC {{$mc}}
 
 Reason: {{$error}}
 
-Click Here To Try Again
+Click Here To Search
 {{route('index')}}
 
 Sincerely,

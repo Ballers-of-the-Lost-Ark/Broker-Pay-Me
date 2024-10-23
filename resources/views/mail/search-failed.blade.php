@@ -8,7 +8,7 @@
 
         <a href="{{route('index')}}"
             style="display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-size: 20px;">Click
-            Here To Try Again</a>
+            Here To Search</a>
     </div>
     
     <p style="font-size: 20px;">Sincerely, <br> The {{ env('APP_NAME') }} team</p>
