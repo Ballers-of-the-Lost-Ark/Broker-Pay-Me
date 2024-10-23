@@ -20,7 +20,7 @@ class SearchBroker implements ShouldQueue
 
     // todo
     // change for prod to 3
-    public $tries = 1;
+    public $tries;
     public $timeout = 330;
     public $backoff = 60;
 
@@ -32,7 +32,7 @@ class SearchBroker implements ShouldQueue
         public User $user
     )
     {
-        
+        $this->tries = env('SEARCH_BROKER_RETRY_LIMIT', 3); 
     }
 
     /**
