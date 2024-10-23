@@ -43,6 +43,12 @@ class Search extends Component
             return;
         }
 
+        // not found
+        if (isset($broker->error_message)) {
+            $this->error = $broker->error_message;
+            return;
+        }
+
         // not a broker
         if (!$broker->isBroker()) {
             $this->error = "MC: {$this->mcNumber} is not a broker.";
@@ -51,8 +57,6 @@ class Search extends Component
         
         // broker is not active
         if (!$broker->active) {
-            // todo
-            // add frontend to this. need to show most recent bonding info
             // todo
             // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
             $this->error = "The broker is out of business. Click to see the most recent info.";

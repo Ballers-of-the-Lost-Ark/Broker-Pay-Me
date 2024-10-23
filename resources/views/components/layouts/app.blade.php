@@ -15,6 +15,12 @@
     @include('components.layouts.navbar')
     
     <div id="app" class="bg-white px-6 pt-2 flex-grow overflow-x-hidden">
+        @if (session('error'))
+            <div class="text-center mt-6 p-4 mb-12 bg-red-100 text-red-700 rounded-md text-lg">
+                {{ session('error') }}
+            </div>
+        @endif
+
         {{-- <main class="h-screen flex items-center justify-center flex-col"> --}}
         <main class="min-h-[65vh]">
             @yield('content')

@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('brokers', function (Blueprint $table) {
             $table->id();
-            $table->string('legal_name');
+            $table->string('legal_name')->nullable();
             $table->string('dba_name')->nullable();
             $table->integer('mc')->unique();
             $table->boolean('active')->default(true);
+            $table->string('error_message')->nullable();
             $table->enum('type', ['broker', 'carrier', 'carrier/broker', 'freight forwarder', 'other'])->default('broker');
-            $table->string('slug')->unique();
+            $table->string('slug')->nullable()->unique();
 
             $table->string('business_address')->nullable();
             $table->string('business_tel_and_fax')->nullable();

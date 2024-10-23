@@ -52,16 +52,20 @@ class SearchBroker implements ShouldQueue
         if (!$response->successful()) {
             Log::info($response->status());
             Log::info($response->json());
-            throw new \Exception('Server Error.');
+            throw new \Exception('Server Error.', 500);
         }
 
         $data = array_merge(...$response->json());
+        $data['mc'] = $this->mc;
 
         if(isset($data['error']) && $data['error']){
-            throw new \Exception($data['message'] );
+            $data['type'] = 'other';
+            $data['active'] = false;
+            Broker::create($data);
+            Mail::to($this->user->email)->send(new SearchFailed($this->mc, $data['error_message']));
+            return;
         }
 
-        $data['mc'] = $this->mc;
         if (isset($data['effective_date'])) {
             $data['effective_date'] = Carbon::createFromFormat('m/d/Y', $data['effective_date'])->format('Y-m-d');
         }
@@ -96,6 +100,6 @@ class SearchBroker implements ShouldQueue
      */
     public function failed(?Throwable $exception): void
     {
-        Mail::to($this->user->email)->send(new SearchFailed($this->mc, $exception->getMessage()));
+        Mail::to($this->user->email)->send(new SearchFailed($this->mc, 'Server error please try again.'));
     }
 }

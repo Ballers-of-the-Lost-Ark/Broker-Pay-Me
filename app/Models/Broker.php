@@ -93,6 +93,10 @@ class Broker extends Model
         parent::boot();
 
         static::creating(function ($broker) {
+            if (!isset($broker->legal_name)) {
+                return;
+            }
+
             $slug = isset($broker->dba_name) ? $broker->dba_name . ' or ' . $broker->legal_name : $broker->legal_name;
             $broker->slug = Str::slug($slug);
 
