@@ -6,11 +6,11 @@
     <p class="mb-4">Effective Date: 10/10/24</p>
 
     <h1 class="text-3xl text-center font-bold mb-4">AGREEMENT TO OUR LEGAL TERMS</h1>
-    <p class="mb-4">We are Left Shore Technology ("Company," "we," "us," "our"), a company registered in the United States in Parker, CO.</p>
+    <p class="mb-4">We are Broker Pay Me ("Company," "we," "us," "our"), a company registered in the United States in Parker, CO.</p>
     <p class="mb-4">We operate the website <a href="https://brokerpayme.com" class="text-blue-600 hover:underline">https://brokerpayme.com</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").</p>
     <p class="mb-4">We search the FMCSA for a freight broker's bond information.</p>
     <p class="mb-4">You can contact us email at <a href="mailto:admin@brokerpayme.com" class="text-blue-600 hover:underline">admin@brokerpayme.com</a>.</p>
-    <p class="mb-4">These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Left Shore Technology, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
+    <p class="mb-4">These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Broker Pay Me, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
     <p class="mb-4">Supplemental terms and conditions or documents that may be posted on the Services from time to time are hereby expressly incorporated herein by reference. We reserve the right, in our sole discretion, to make changes or modifications to these Legal Terms at any time and for any reason. We will alert you about any changes by updating the "Last updated" date of these Legal Terms, and you waive any right to receive specific notice of each such change. It is your responsibility to periodically review these Legal Terms to stay informed of updates. You will be subject to, and will be deemed to have been made aware of and to have accepted, the changes in any revised Legal Terms by your continued use of the Services after the date such revised Legal Terms are posted.</p>
     <p class="mb-4">The Services are intended for users who are at least 18 years old. Persons under the age of 18 are not permitted to use or register for the Services.</p>
     <p class="mb-4">We recommend that you print a copy of these Legal Terms for your records.</p>
@@ -113,7 +113,7 @@
 
     <h2 class="text-2xl font-semibold mt-8 mb-4">23. CONTACT US</h2>
     <p class="mb-4">In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please contact us at:</p>
-    <p class="mb-4">Left Shore Technology<br>United States<br>Email: <a href="mailto:admin@leftshoretechnology.com" class="text-blue-600 hover:underline">admin@leftshoretechnology.com</a></p>
+    <p class="mb-4">Broker Pay Me<br>Email: <a href="mailto:admin@brokerpayme.com" class="text-blue-600 hover:underline">admin@brokerpayme.com</a></p>
 
   </div>
 @endsection

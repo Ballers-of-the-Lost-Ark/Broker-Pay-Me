@@ -37,6 +37,9 @@ class Search extends Component
         $this->validateOnly('mcNumber');
         $broker = Broker::firstWhere('mc', $this->mcNumber);
 
+        $this->error = null;
+        $this->errorLink = null;
+
         // broker does not exist
         if (!isset($broker)) {
             $this->step = 2;
@@ -64,8 +67,6 @@ class Search extends Component
             return;
         }
 
-        $this->error = null;
-        $this->errorLink = null;
         $this->step = 2;
     }
 
