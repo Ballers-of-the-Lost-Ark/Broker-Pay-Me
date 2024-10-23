@@ -47,7 +47,7 @@
             <p class="text-lg mb-3 capitalize"><span class="font-semibold">Policy Number:</span> {{ $broker->policy_number ?? 'NA' }}</p>
             <p class="text-lg mb-3 capitalize"><span class="font-semibold">Phone:</span> {{ $broker->phone ?? 'NA' }}</p>
             <p class="text-lg mb-3 capitalize"><span class="font-semibold">Fax:</span> {{ $broker->fax ?? 'NA' }}</p>
-            <p class="text-lg mb-3 capitalize"><span class="font-semibold">Address:</span> {{ $broker->insurance_address ?? 'NA' }}</p>
+            <p class="text-lg mb-3 uppercase"><span class="font-semibold">Address:</span> {{ $broker->insurance_address ?? 'NA' }}</p>
             @isset($broker->cancellation_date)
                 <p class="text-lg mb-3 capitalize"><span class="font-semibold">Cancellation Date:</span> {{ $broker->cancellation_date->format('m/d/Y') ?? 'NA' }}</p>
             @endisset
@@ -66,9 +66,9 @@
                 @endisset
                 <p class="text-lg mb-3 capitalize"><strong>MC Number:</strong> {{ $broker->mc }}</p>
                 <p class="text-lg mb-3 capitalize"><strong>Type:</strong> {{ ucfirst($broker->type) }}</p>
-                <p class="text-lg mb-3 capitalize"><strong>Business Address:</strong> {{ $broker->business_address ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 uppercase"><strong>Business Address:</strong> {{ $broker->business_address ?? 'N/A' }}</p>
                 <p class="text-lg mb-3 capitalize"><strong>Business Tel & Fax:</strong> {{ $broker->business_tel_and_fax ?? 'N/A' }}</p>
-                <p class="text-lg mb-3 capitalize"><strong>Mailing Address:</strong> {{ $broker->mail_address ?? 'N/A' }}</p>
+                <p class="text-lg mb-3 uppercase"><strong>Mailing Address:</strong> {{ $broker->mail_address ?? 'N/A' }}</p>
                 <p class="text-lg mb-3 capitalize"><strong>Mailing Tel & Fax:</strong> {{ $broker->mail_tel_and_fax ?? 'N/A' }}</p>
                 <p class="text-lg mb-3 capitalize"><strong>Undeliverable Mail:</strong> {{ $broker->undeliverable_mail ? 'Yes' : 'No' }}</p>
             </div>

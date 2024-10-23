@@ -1,5 +1,5 @@
-<nav class="bg-white shadow-xl border-b-2 mb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="bg-white shadow-xl border-b-2 mb-8 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:max-w-4xl">
         <div class="flex justify-between h-16">
             <div class="flex items-center">
                 <a href="{{ route('index') }}" class="flex-shrink-0">

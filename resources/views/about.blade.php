@@ -5,7 +5,7 @@
         <h1 class="text-3xl font-bold mb-10 text-center">About {{env('APP_NAME')}}</h1>
         
         <div class="text-xl space-y-4">
-            <p>Broker Pay Me was created by a manager of a small trucking company who was frustrated by unpaid loads and the hassle of tracking down broker bond information. After dealing with this firsthand, we built this tool to help others in the trucking industry get the information they need to file a claim.</p>
+            <p>Broker Pay Me was created by managers of a small trucking company who was frustrated by unpaid loads and the hassle of tracking down broker bond information. After dealing with this firsthand, we built this tool to help others in the trucking industry get the information they need to file a claim.</p>
             <p>We pull the broker's bond data from the FMCSA so you can quickly find what you need without navigating multiple sites. But we don’t stop there—we also aim to educate truckers and companies on their options for getting paid when brokers don’t follow through.</p>
             <h2 class="font-bold">Why we built Broker Pay Me:</h2>
             <ul class="list-disc list-inside space-y-2">

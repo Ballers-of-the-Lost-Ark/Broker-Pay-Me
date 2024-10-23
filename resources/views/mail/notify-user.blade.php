@@ -1,7 +1,7 @@
 <div style="font-family: Arial, sans-serif; font-size: 18px; color: #333; padding: 16px; text-align: center">
     <h1 style="text-align: center; margin-bottom:10px;">Your search is done!</h1>
 
-    <h3 style="font-size: 24px; padding-bottom: 0px; margin-bottom: 0px;">Here are the details:</h3>
+    <h3 style="font-size: 24px; padding-bottom: 0px; margin-bottom: 6px;">Here are the details:</h3>
     <ul style="list-style-type: none; padding: 0; text-transform: capitalize; margin-top: 0px; padding-top: 0px;">
         <li style="margin-bottom: 8px;"><strong>Broker:</strong> {{ $broker->legal_name }}</li>
         @isset($broker->dba_name)
@@ -19,5 +19,5 @@
             Here For More Info</a>
     </div>
 
-    <p style="margin-top:5px">The {{ env('APP_NAME') }} team</p>
+    <p style="font-size: 20px; margin-top:5px;">Sincerely, <br> The {{ env('APP_NAME') }} team</p>
 </div>

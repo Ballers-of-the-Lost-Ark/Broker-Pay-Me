@@ -12,9 +12,9 @@ class TestController extends Controller
 {
     public function test()
     {
-        $broker = Broker::first();
-        // Mail::to('test@gmail.com')->send(new NotifyUser($broker));
-        Mail::to('test@gmail.com')->send(new SearchFailed(123456, 'The company does not exist'));
+        $broker = Broker::all()->last();
+        Mail::to('test@gmail.com')->send(new NotifyUser($broker));
+        // Mail::to('test@gmail.com')->send(new SearchFailed(123456, 'The company does not exist'));
         return 'Email sent';
     }
 }
