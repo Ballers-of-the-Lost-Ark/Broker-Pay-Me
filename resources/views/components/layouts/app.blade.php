@@ -3,22 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Broker Pay Me</title>
-    
-    <meta name="description" content="Find the best brokers with Broker Pay Me.">
-    <meta name="keywords" content="broker pay me, freight broker,">
-    <meta name="author" content="Broker Pay Me">
+    <title>Freight Broker Not Paying? Get The Money You're Legally Owed Fast</title>
+    <meta name="description" content="Not paid by a freight broker? Get the money you're legally owed by quickly filing against their $75,000 bond. Enter their MC number to get paid fast.">
+    <meta name="keywords" content="broker not paying, how to get paid by freight broker, broker non payment, how to get paid by broker trucking, broker pay me, freight broker,">
+    <meta name="author" content="{{env('APP_NAME')}}">
 
-    <meta property="og:title" content="Broker Pay Me">
-    <meta property="og:description" content="Find the best brokers with Broker Pay Me.">
-    <meta property="og:image" content="{{ asset('images/og-image.jpg') }}">
+    <meta property="og:title" content="{{env('APP_NAME')}}">
+    <meta property="og:description" content="{{env('SOCIAL_MEDIA_DESCRIPTION')}}">
+    <meta property="og:image" content="{{ asset('images/og-image.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Broker Pay Me">
-    <meta name="twitter:description" content="Find the best brokers with Broker Pay Me.">
-    <meta name="twitter:image" content="{{ asset('images/twitter-image.jpg') }}">
+    <meta name="twitter:title" content="{{env('APP_NAME')}}">
+    <meta name="twitter:description" content="{{env('SOCIAL_MEDIA_DESCRIPTION')}}">
+    <meta name="twitter:image" content="{{ asset('images/og-image.jpg') }}">
+    <meta name="twitter:image:alt" content="The bond info a broker so that you can file a claim and get paid.">
+    <meta name="twitter:site" content="TODO TWITTER ACCOUNT">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +32,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon/favicon.svg') }}" />
     <link rel="shortcut icon" href="{{ asset('favicon/favicon.ico') }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon/apple-touch-icon.png') }}" />
-    <meta name="apple-mobile-web-app-title" content="Broker Pay Me" />
+    <meta name="apple-mobile-web-app-title" content="{{env('APP_NAME')}}" />
     <link rel="manifest" href="{{ asset('favicon/site.webmanifest') }}" />
 
     @livewireStyles
