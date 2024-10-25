@@ -94,6 +94,6 @@
 
       <h2 class="text-2xl mt-6">12. Contact Us</h2>
       <p>If you have any questions or concerns regarding this Privacy Policy or how we handle your personal data, please contact us at:</p>
-      <p>Email: admin@brokerpayme.com</p>
+      <p>Email: hello@brokerpayme.com</p>
 </div>
 @endsection
