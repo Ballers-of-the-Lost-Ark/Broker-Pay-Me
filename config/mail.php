@@ -36,6 +36,12 @@ return [
     */
 
     'mailers' => [
+        'mailgun' => [
+            'transport' => 'mailgun',
+            // 'client' => [
+            //     'timeout' => 5,
+            // ],
+        ],
 
         'smtp' => [
             'transport' => 'smtp',
@@ -109,7 +115,7 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@brokerpayme.com'),
+        'address' => env('MAIL_FROM_ADDRESS', 'search@brokerpayme.com'),
         'name' => env('MAIL_FROM_NAME', 'Broker Pay Me'),
     ],
 
