@@ -40,6 +40,8 @@ class SearchBroker implements ShouldQueue
      */
     public function handle(): void
     {
+            throw new \Exception('Server Error.', 500);
+
         $actorId = env('APIFY_ACTOR_ID');
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . env('APIFY_KEY'),
