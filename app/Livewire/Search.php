@@ -61,6 +61,8 @@ class Search extends Component
         // broker is not active
         if (!$broker->active) {
             // todo
+            // add a record of this search
+            // todo
             // add monthly checks to see if brokers reactivate again. this can be done through the fmcsas website
             $this->error = "The broker is out of business. Click to see the most recent info.";
             $this->errorLink = route('broker.show', $broker->slug);

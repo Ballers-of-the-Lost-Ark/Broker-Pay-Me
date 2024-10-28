@@ -18,8 +18,6 @@ class SearchBroker implements ShouldQueue
 {
     use Queueable;
 
-    // todo
-    // change for prod to 3
     public $tries;
     public $timeout = 330;
     public $backoff = 60;

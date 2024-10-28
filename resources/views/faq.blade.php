@@ -37,7 +37,7 @@
                 </div>
                 <div id="is-it-too-late" class="shadow-xl p-4 rounded-md">
                     <h3 class="font-bold mb-2">Is it too late?</h3>
-                    <p>You have <strong>30 days</strong> after the bond cancels to file a claim. If it's past that you should still contact the bonding company, but there is no guarantee to get paid.</p>
+                    <p>You have <strong>30 days</strong> after the bond cancels to file a claim. If it's past that you should still contact the bonding company, but there is no guarantee you'll get paid.</p>
                     <p class="mt-2">You can sue the shipper, receiver, and or customer up to <strong>18 months after you hauled the load</strong>.</p>
                 </div>
                 <div id="how-long-to-get-paid" class="shadow-xl p-4 rounded-md">
@@ -54,7 +54,7 @@
                 </div>
                 <div id="is-it-free" class="shadow-xl p-4 rounded-md">
                     <h3 class="font-bold mb-2">Is Broker Pay Me free?</h3>
-                    <p>Yes, <strong>it's free!</strong></p>
+                    <p>Yes, <strong>it's completely free!</strong></p>
                 </div>
             </div>
         </div>
