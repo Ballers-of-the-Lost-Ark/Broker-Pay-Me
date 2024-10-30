@@ -21,7 +21,7 @@
     <meta name="twitter:description" content="{{env('SOCIAL_MEDIA_DESCRIPTION')}}">
     <meta name="twitter:image" content="{{ asset('images/og-image.jpg') }}">
     <meta name="twitter:image:alt" content="The bond info a broker so that you can file a claim and get paid.">
-    <meta name="twitter:site" content="TODO TWITTER ACCOUNT">
+    <meta name="twitter:site" content="@brokerpayme">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -3,6 +3,8 @@ https://www.flaticon.com/free-icon/money_61584?term=money&page=1&position=13&ori
 
 fix favicon on dark mode and ignotito to white background
 
+add check to see if the same mc is being searched at the same time
+
 keywords
 broker not paying
 how to get paid by broker trucking

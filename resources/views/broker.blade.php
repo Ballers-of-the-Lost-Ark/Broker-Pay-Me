@@ -79,7 +79,7 @@
 @endsection
 
 @push('scripts')
-@if(isset($broker->cancellation_date) && $broker->cancellation_date->isFuture())
+@if(isset($broker->cancellation_date) && $broker->cancellation_date->addDays(30)->isFuture())
 <script>
     function updateCountdown() {
         const cancellationDate = new Date("{{ $broker->cancellation_date->addDays(30)->toIso8601String() }}").getTime();
