@@ -35,7 +35,7 @@
 
         @if(isset($broker->dba_name))
             <h2 class="text-center text-2xl font-bold capitalize mb-8">
-                Doing Business As: <br> james jones inc
+                Doing Business As: <br> {{$broker->dba_name}}
             </h2>
         @endif
 
