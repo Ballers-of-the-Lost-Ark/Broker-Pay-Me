@@ -10,6 +10,7 @@ Route::get('/', Search::class)->name('index');
 Route::view('/how-it-works', 'faq')->name('faq');
 Route::view('/about', 'about')->name('about');
 Route::view('/tos', 'tos')->name('tos');
+Route::view('/contact', 'contact')->name('contact');
 Route::view('/privacy', 'privacy')->name('privacy');
 
 // test mail views
