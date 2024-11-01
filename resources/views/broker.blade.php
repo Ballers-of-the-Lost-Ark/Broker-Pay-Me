@@ -26,7 +26,7 @@
                 <li>Contact the bonding company using the phone/fax below. You will need the policy number.</li>
                 <li>Follow the bonding company's instructions. This usually means emailing them with the ratecon, BOL, and invoice.</li>
             </ol>
-            <a href="{{ route('faq') }}" class="underline mt-2 block text-lg">Have questions? Click here</a>
+            <a href="{{ route('faq') }}/#how-to-use" class="underline mt-2 block text-lg">Have questions? Click here</a>
         </div>
 
         <h1 class="text-3xl text-center uppercase font-bold mb-6">
