@@ -84,7 +84,10 @@ class Search extends Component
         $broker = Broker::firstWhere('mc', $this->mcNumber);
         
         // broker cached
-        if (isset($broker) && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
+        // todo
+        // add a way to recehck the broker if over a week. make sure to update the broker and not create a new one
+        // if (isset($broker) && $broker->searches()->latest()->first()->created_at->greaterThanOrEqualTo(Carbon::now()->subWeek())) {
+        if(isset($broker)){
             SearchModel::create([
                 'broker_id' => $broker->id,
                 'user_id' => $user->id,
