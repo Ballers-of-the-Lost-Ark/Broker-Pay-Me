@@ -35,6 +35,10 @@
                     <h3 class="font-bold mb-2">How much can I claim?</h3>
                     <p>Up to $75,000. If there are a bunch of other claims that equal more than $75,000 you will get a percentage. For example, you have a $5,000 claim and the total claims are $100,000. You will get 75% or $3,750.</p>
                 </div>
+                <div id="claim-denied" class="shadow-xl p-6 rounded-md">
+                    <h3 class="font-bold mb-2">What if my claim was denied?</h3>
+                    <p>Most bonds don't cover intrastate loads (TX to TX) or some commodities like produce. You will have to sue the broker/shipper/receiver <a class="underline" href="#">click here to learn more.</a></p>
+                </div>
                 <div id="is-it-too-late" class="shadow-xl p-4 rounded-md">
                     <h3 class="font-bold mb-2">Is it too late?</h3>
                     <p>You have <strong>30 days</strong> after the bond cancels to file a claim. If it's past that you should still contact the bonding company, but there is no guarantee you'll get paid.</p>
@@ -48,13 +52,13 @@
                     <h3 class="font-bold mb-2">What if a trucking company didn't pay you?</h3>
                     <p>Unfortunately trucking companies do not have a bond.</p>
                 </div>
-                <div id="can-i-do-it-myself" class="shadow-xl p-6 rounded-md">
-                    <h3 class="font-bold mb-2">Can I find this info myself?</h3>
-                    <p>Yes, but we make it faster. You could look it up on the <a class="underline" href="https://safer.fmcsa.dot.gov/CompanySnapshot.aspx" target="_blank">FMCSA website</a>, but Broker Pay Me gets the info for you in one quick search.</p>
-                </div>
                 <div id="is-it-free" class="shadow-xl p-4 rounded-md">
                     <h3 class="font-bold mb-2">Is Broker Pay Me free?</h3>
                     <p>Yes, <strong>it's completely free!</strong></p>
+                </div>
+                <div id="can-i-do-it-myself" class="shadow-xl p-6 rounded-md">
+                    <h3 class="font-bold mb-2">Can I find this info myself?</h3>
+                    <p>Yes, but we make it faster. You could look it up on the <a class="underline" href="https://safer.fmcsa.dot.gov/CompanySnapshot.aspx" target="_blank">FMCSA website</a>, but Broker Pay Me gets the info for you in one quick search.</p>
                 </div>
             </div>
         </div>

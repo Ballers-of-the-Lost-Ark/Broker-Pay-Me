@@ -72,10 +72,6 @@ class SearchBroker implements ShouldQueue
             $data['cancellation_date'] = Carbon::createFromFormat('m/d/Y', $data['cancellation_date'])->format('Y-m-d');
         }
 
-        if ($data['active'] != $data['broker_authority_status_is_active']) {
-            Log::debug("Active mismatch: " . $data['active'] . " vs " . $data['broker_authority_status_is_active'] . " for MC: " . $this->mc);
-        }
-
         if (env('APP_ENV') == 'local') {
             Log::info($data);
         }
