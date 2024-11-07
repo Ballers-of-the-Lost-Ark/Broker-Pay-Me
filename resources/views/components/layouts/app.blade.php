@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    {{-- consent banner --}}
+    <script type="text/javascript" data-cmp-ab="1" src="https://cdn.consentmanager.net/delivery/autoblocking/c476caee41e43.js" data-cmp-host="d.delivery.consentmanager.net" data-cmp-cdn="cdn.consentmanager.net" data-cmp-codesrc="0"></script>
+    
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Freight Broker Not Paying? Get The Money You're Legally Owed Fast</title>
@@ -35,9 +38,6 @@
     <meta name="apple-mobile-web-app-title" content="{{env('APP_NAME')}}" />
     <link rel="manifest" href="{{ asset('favicon/site.webmanifest') }}" />
 
-    {{-- consent banner --}}
-    <script type="text/javascript" data-cmp-ab="1" src="https://cdn.consentmanager.net/delivery/autoblocking/c476caee41e43.js" data-cmp-host="d.delivery.consentmanager.net" data-cmp-cdn="cdn.consentmanager.net" data-cmp-codesrc="0"></script>
-    
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
