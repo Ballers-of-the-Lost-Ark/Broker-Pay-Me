@@ -53,6 +53,9 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 
+    {{-- consent manager/cookie banner --}}
+    <script type="text/javascript" data-cmp-ab="1" src="https://cdn.consentmanager.net/delivery/autoblocking/c476caee41e43.js" data-cmp-host="d.delivery.consentmanager.net" data-cmp-cdn="cdn.consentmanager.net" data-cmp-codesrc="16"></script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7CCN5GP8KP"></script>
     <script>
